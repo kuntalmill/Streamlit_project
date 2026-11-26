@@ -1,0 +1,24 @@
+import streamlit as st
+
+st.title("Product Management")
+
+# 1. Sidebar inputs
+st.sidebar.header("Add New Product")
+product_name = st.sidebar.text_input("Product Name")
+category = st.sidebar.selectbox(
+    "Category",
+    ["Electronics", "Clothing", "Home & Kitchen", "Books"]
+)
+price = st.sidebar.number_input("Price ($)", min_value=0.0, step=1.0)
+add_clicked = st.sidebar.button("Add Product")
+
+# 2. Display output in the main area when clicked
+if add_clicked:
+    if product_name.strip():
+        st.success("Product added successfully!")
+        st.subheader("Product Details")
+        st.write(f"**Product Name:** {product_name}")
+        st.write(f"**Category:** {category}")
+        st.write(f"**Price:** ${price:.2f}")
+    else:
+        st.warning("Please enter a product name before adding.")
